@@ -19,6 +19,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: .github/workflows/checks.yml
-      # Only what the code imports; scipy, fonts and ffmpeg are optional (video tests skip without ffmpeg).
-      - run: pip install numpy opencv-python-headless Pillow
-      - run: python tests/run_tests.py
+      # Exercise the accelerated solvers on the small hosted runner.
+      - run: pip install numpy opencv-python-headless Pillow scipy
+      - run: python -u tests/run_tests.py
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
